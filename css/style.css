@@ -1665,10 +1665,13 @@ svg {
   position: relative;
   width: 100%;
   max-width: 580px;
+  max-height: 85vh; /* Fallback untuk browser lama */
+  max-height: 85dvh; /* Tinggi dinamis untuk mobile browser modern */
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 34px;
+  overflow-y: auto;
   box-shadow: var(--shadow-hover);
   animation: modalFadeIn 0.25s ease;
 }
