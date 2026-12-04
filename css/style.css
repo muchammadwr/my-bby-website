@@ -289,7 +289,6 @@ svg {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* Menambahkan bayangan tipis agar garis emas tetap terbaca jelas di latar putih Light Mode */
   filter: drop-shadow(0 1px 2px rgba(36, 33, 43, 0.28));
 }
 
@@ -599,24 +598,6 @@ svg {
 
 .portrait-placeholder {
   position: relative;
-}
-
-.portrait-illustration {
-  width: 100%;
-  height: auto;
-}
-
-.portrait-caption-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(36, 33, 43, 0.72);
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  backdrop-filter: blur(6px);
 }
 
 .floating-card {
@@ -1085,48 +1066,12 @@ svg {
 }
 
 /* ==========================================================================
-   Section 6: Portfolio / Featured Projects
+   Section 6: Portfolio / Featured Projects (Simple 3-Column Cards)
    ========================================================================== */
-.portfolio-filters {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 42px;
-}
-
-.filter-btn {
-  padding: 10px 20px;
-  border-radius: var(--radius-pill);
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-card);
-  transition: all var(--transition-base);
-}
-
-.filter-btn:hover {
-  color: var(--text-primary);
-  border-color: var(--accent-primary);
-}
-
-.filter-btn.active {
-  background: var(--text-primary);
-  color: var(--bg-primary);
-  border-color: var(--text-primary);
-}
-
-[data-theme="dark"] .filter-btn.active {
-  background: var(--accent-primary);
-  color: #081525;
-  border-color: var(--accent-primary);
-}
-
 .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .project-card {
@@ -1137,29 +1082,41 @@ svg {
   box-shadow: var(--shadow-soft);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
   transition:
     transform var(--transition-base),
     box-shadow var(--transition-base),
-    opacity 0.35s ease;
+    border-color var(--transition-base);
 }
 
-.project-card.is-hidden {
-  display: none;
-}
-
-.project-card:hover {
+.project-card:hover,
+.project-card:focus-visible {
   transform: translateY(-6px);
+  border-color: var(--accent-primary);
   box-shadow: var(--shadow-hover);
+  outline: none;
 }
 
 .project-thumb {
   position: relative;
-  height: 210px;
-  padding: 24px;
+  height: 190px;
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.project-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform var(--transition-base);
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.04);
 }
 
 .thumb-lavender {
@@ -1186,28 +1143,6 @@ svg {
   );
 }
 
-.thumb-mixed {
-  background: linear-gradient(
-    135deg,
-    rgba(167, 139, 250, 0.26) 0%,
-    rgba(184, 235, 216, 0.36) 50%,
-    rgba(246, 217, 232, 0.38) 100%
-  );
-}
-
-.project-badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  background: var(--bg-card);
-  color: var(--text-primary);
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-soft);
-}
-
 .thumb-mockup {
   width: 78%;
   height: 126px;
@@ -1232,21 +1167,11 @@ svg {
   background: var(--bg-secondary);
 }
 
-.w-40 {
-  width: 40%;
-}
-.w-45 {
-  width: 45%;
-}
 .w-50 {
   width: 50%;
 }
 .w-60 {
   width: 60%;
-  background: rgba(167, 139, 250, 0.35);
-}
-.w-65 {
-  width: 65%;
   background: rgba(167, 139, 250, 0.35);
 }
 .w-70 {
@@ -1294,57 +1219,24 @@ svg {
   background: var(--bg-secondary);
 }
 
-.mock-donut {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  border: 8px solid var(--accent-primary);
-  border-right-color: var(--accent-secondary);
-}
-
 .project-body {
-  padding: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
-.project-category-label {
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-primary-deep);
-  margin-bottom: 8px;
-}
-
 .project-title {
-  font-size: 1.28rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 10px;
 }
 
 .project-desc {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--text-secondary);
   margin-bottom: 20px;
   flex: 1;
-}
-
-.project-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.project-tools span {
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-secondary);
-  color: var(--text-secondary);
 }
 
 .btn-link {
@@ -1467,12 +1359,6 @@ svg {
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 14px;
-}
-
-.placeholder-note {
-  font-weight: 500;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
 }
 
 .coursework-tags {
@@ -1665,8 +1551,8 @@ svg {
   position: relative;
   width: 100%;
   max-width: 580px;
-  max-height: 85vh; /* Fallback untuk browser lama */
-  max-height: 85dvh; /* Tinggi dinamis untuk mobile browser modern */
+  max-height: 85vh;
+  max-height: 85dvh;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -1778,14 +1664,23 @@ svg {
   color: var(--accent-primary-deep);
 }
 
-.modal-placeholder-banner {
-  margin-top: 20px;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-secondary);
-  border: 1px dashed var(--border-subtle);
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+.modal-actions {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.modal-live-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.modal-live-btn.is-disabled {
+  opacity: 0.55;
+  pointer-events: none;
 }
 
 /* ==========================================================================
