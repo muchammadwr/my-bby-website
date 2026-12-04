@@ -204,10 +204,12 @@
               <div class="organic-backdrop" aria-hidden="true"></div>
               <div class="decorative-ring" aria-hidden="true"></div>
 
-              <!-- Portrait Card (Replace src with your high-res portrait file in assets/images/nasrul-portrait.jpg) -->
               <figure class="portrait-frame">
                 <div class="portrait-placeholder">
-                  <img src="assets/images/haya.png" alt="" />
+                  <img
+                    src="assets/images/haya.png"
+                    alt="Portrait of Nasrul Hayati"
+                  />
                 </div>
               </figure>
 
@@ -388,7 +390,6 @@
           <div class="about-visual reveal">
             <div class="workspace-card">
               <div class="workspace-art" aria-hidden="true">
-                <!-- Structured Accounting Ledger & Workspace Illustration -->
                 <div class="ledger-sheet">
                   <div class="ledger-header">
                     <div class="ledger-dots">
@@ -751,74 +752,22 @@
               Selected <span class="text-gradient">Projects &amp; Work.</span>
             </h2>
             <p class="section-subtitle">
-              Academic and applied accounting work samples. Filter by focus area
-              to explore structured financial templates and analyses.
+              Academic and applied accounting work samples showcasing structured
+              financial templates, reporting cycles, and analyses.
             </p>
           </div>
 
-          <!-- Category Filters -->
-          <div
-            class="portfolio-filters reveal"
-            role="tablist"
-            aria-label="Filter projects by category"
-          >
-            <button
-              type="button"
-              class="filter-btn active"
-              data-filter="all"
-              role="tab"
-              aria-selected="true"
-            >
-              All Projects
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter="statement-analysis"
-              role="tab"
-              aria-selected="false"
-            >
-              Financial Statement Analysis
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter="budget-planning"
-              role="tab"
-              aria-selected="false"
-            >
-              Budget Planning &amp; Analysis
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter="accounting-reporting"
-              role="tab"
-              aria-selected="false"
-            >
-              Accounting Reporting
-            </button>
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter="data-visualization"
-              role="tab"
-              aria-selected="false"
-            >
-              Financial Data Visualization
-            </button>
-          </div>
-
-          <!-- Portfolio Grid -->
+          <!-- Simple 3-Column Portfolio Grid -->
           <div class="portfolio-grid" id="portfolioGrid">
             <!-- Project 1 -->
             <article
               class="project-card reveal"
-              data-category="statement-analysis"
               data-project-id="project-1"
+              tabindex="0"
+              role="button"
+              aria-label="Open details for Comparative Financial Ratio & Liquidity Study"
             >
               <div class="project-thumb thumb-lavender">
-                <span class="project-badge">Editable Sample Project</span>
                 <div class="thumb-mockup" aria-hidden="true">
                   <div class="mock-line w-60"></div>
                   <div class="mock-grid-2">
@@ -826,13 +775,9 @@
                     <div class="mock-box"></div>
                   </div>
                   <div class="mock-line w-85"></div>
-                  <div class="mock-line w-45"></div>
                 </div>
               </div>
               <div class="project-body">
-                <span class="project-category-label"
-                  >Financial Statement Analysis</span
-                >
                 <h3 class="project-title">
                   Comparative Financial Ratio &amp; Liquidity Study
                 </h3>
@@ -841,13 +786,8 @@
                   profitability ratios across multi-period financial statements
                   to assess operational stability.
                 </p>
-                <div class="project-tools">
-                  <span>Financial Ratios</span>
-                  <span>Balance Sheet</span>
-                  <span>Microsoft Excel</span>
-                </div>
-                <button
-                  type="button"
+                <a
+                  href="#project-1"
                   class="btn-link view-project-btn"
                   data-project-id="project-1"
                 >
@@ -864,18 +804,19 @@
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
                   </svg>
-                </button>
+                </a>
               </div>
             </article>
 
             <!-- Project 2 -->
             <article
               class="project-card reveal"
-              data-category="budget-planning"
               data-project-id="project-2"
+              tabindex="0"
+              role="button"
+              aria-label="Open details for Operational Budget & Variance Tracking Workbook"
             >
               <div class="project-thumb thumb-mint">
-                <span class="project-badge">Editable Sample Project</span>
                 <div class="thumb-mockup" aria-hidden="true">
                   <div class="mock-bars">
                     <span style="height: 45%"></span>
@@ -887,9 +828,6 @@
                 </div>
               </div>
               <div class="project-body">
-                <span class="project-category-label"
-                  >Budget Planning &amp; Analysis</span
-                >
                 <h3 class="project-title">
                   Operational Budget &amp; Variance Tracking Workbook
                 </h3>
@@ -898,13 +836,8 @@
                   variance template designed to monitor monthly spending
                   discipline.
                 </p>
-                <div class="project-tools">
-                  <span>Budget Analysis</span>
-                  <span>Pivot Tables</span>
-                  <span>Expense Tracking</span>
-                </div>
-                <button
-                  type="button"
+                <a
+                  href="#project-2"
                   class="btn-link view-project-btn"
                   data-project-id="project-2"
                 >
@@ -921,18 +854,19 @@
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
                   </svg>
-                </button>
+                </a>
               </div>
             </article>
 
             <!-- Project 3 -->
             <article
               class="project-card reveal"
-              data-category="accounting-reporting"
               data-project-id="project-3"
+              tabindex="0"
+              role="button"
+              aria-label="Open details for End-to-End General Ledger & Financial Reporting Cycle"
             >
               <div class="project-thumb thumb-pink">
-                <span class="project-badge">Editable Sample Project</span>
                 <div class="thumb-mockup" aria-hidden="true">
                   <div class="mock-line w-50"></div>
                   <div class="mock-table">
@@ -943,7 +877,6 @@
                 </div>
               </div>
               <div class="project-body">
-                <span class="project-category-label">Accounting Reporting</span>
                 <h3 class="project-title">
                   End-to-End General Ledger &amp; Financial Reporting Cycle
                 </h3>
@@ -952,13 +885,8 @@
                   balance reconciliation to Income Statement, Balance Sheet, and
                   Cash Flow preparation.
                 </p>
-                <div class="project-tools">
-                  <span>General Ledger</span>
-                  <span>Reconciliation</span>
-                  <span>Financial Reporting</span>
-                </div>
-                <button
-                  type="button"
+                <a
+                  href="#project-3"
                   class="btn-link view-project-btn"
                   data-project-id="project-3"
                 >
@@ -975,60 +903,7 @@
                     <path d="M5 12h14"></path>
                     <path d="m12 5 7 7-7 7"></path>
                   </svg>
-                </button>
-              </div>
-            </article>
-
-            <!-- Project 4 -->
-            <article
-              class="project-card reveal"
-              data-category="data-visualization"
-              data-project-id="project-4"
-            >
-              <div class="project-thumb thumb-mixed">
-                <span class="project-badge">Editable Sample Project</span>
-                <div class="thumb-mockup" aria-hidden="true">
-                  <div class="mock-donut"></div>
-                  <div class="mock-line w-65"></div>
-                  <div class="mock-line w-40"></div>
-                </div>
-              </div>
-              <div class="project-body">
-                <span class="project-category-label"
-                  >Financial Data Visualization</span
-                >
-                <h3 class="project-title">
-                  Executive Cash Flow &amp; Expense Summary Visual Report
-                </h3>
-                <p class="project-desc">
-                  Visual summary of revenue streams, operating cost structure,
-                  and cash inflow/outflow trends built for non-financial
-                  stakeholders.
-                </p>
-                <div class="project-tools">
-                  <span>Cash Flow</span>
-                  <span>Excel Charts</span>
-                  <span>Data Storytelling</span>
-                </div>
-                <button
-                  type="button"
-                  class="btn-link view-project-btn"
-                  data-project-id="project-4"
-                >
-                  <span>View Project</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                </button>
+                </a>
               </div>
             </article>
           </div>
@@ -1072,10 +947,7 @@
                   </h3>
                   <p class="edu-degree">Bachelor of Accounting</p>
                 </div>
-                <div
-                  class="edu-year-pill"
-                  title="Editable placeholder for graduation year"
-                >
+                <div class="edu-year-pill">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -1102,7 +974,7 @@
               </div>
 
               <div class="edu-coursework">
-                <h4>Relevant Coursework <</h4>
+                <h4>Relevant Coursework</h4>
                 <div class="coursework-tags">
                   <span>Financial Accounting</span>
                   <span>Managerial Accounting</span>
@@ -1265,7 +1137,7 @@
       </div>
     </footer>
 
-    <!-- Project Details Modal -->
+    <!-- Project Details Modal (Single Clean Instance) -->
     <div
       class="modal-backdrop"
       id="projectModal"
@@ -1312,10 +1184,31 @@
             <div class="modal-tools" id="modalTools"></div>
           </div>
 
-          <div class="modal-placeholder-banner">
-            <strong>Note:</strong> This is an editable sample project entry.
-            Replace with specific project documentation or case study files when
-            ready.
+          <div class="modal-actions">
+            <a
+              href="#"
+              class="btn btn-primary modal-live-btn"
+              id="modalLiveLink"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span id="modalLiveLabel">View Project Details</span>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+                ></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
