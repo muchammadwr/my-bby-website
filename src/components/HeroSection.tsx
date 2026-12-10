@@ -94,7 +94,7 @@ export function HeroSection() {
             <figure className="relative z-[1] rounded-[28px] overflow-hidden bg-[var(--bg-card)] border-4 border-[var(--bg-card)] shadow-[var(--shadow-hover)]">
               <div className="relative">
                 <img
-                  src="/assets/images/haya.png"
+                  src="assets/images/haya.png"
                   alt="Portrait of Nasrul Hayati"
                   className="block max-w-full w-full"
                 />

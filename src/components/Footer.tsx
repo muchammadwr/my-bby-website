@@ -15,7 +15,7 @@ export function Footer() {
             >
               <span className="w-[42px] h-[42px] bg-transparent inline-flex items-center justify-center shrink-0">
                 <img
-                  src="/assets/icons/nh.svg"
+                  src="assets/icons/nh.svg"
                   alt="NH Monogram Logo"
                   className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(36,33,43,0.28)] dark:drop-shadow-[0_0_8px_rgba(212,175,55,0.25)]"
                 />
