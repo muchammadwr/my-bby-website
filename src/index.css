@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-heading: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ==========================================================================
+   Theme Variables & Pastel Design System (Light Mode + Navy Blue Dark Mode)
+   ========================================================================== */
+:root {
+  /* Light Mode Palette */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f6fc;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+
+  --accent-primary: #a78bfa; /* Soft Lavender */
+  --accent-primary-deep: #7c5ce6; /* Accessible Lavender Text/Hover */
+  --accent-secondary: #b8ebd8; /* Mint Green */
+  --accent-secondary-deep: #2b8a6e;
+  --accent-highlight: #f6d9e8; /* Soft Pink */
+  --accent-highlight-deep: #b54980;
+
+  --text-primary: #24212b;
+  --text-secondary: #777381;
+  --text-inverse: #ffffff;
+
+  --border-subtle: rgba(167, 139, 250, 0.22);
+  --border-card: rgba(36, 33, 43, 0.08);
+  --shadow-soft: 0 12px 32px -8px rgba(36, 33, 43, 0.07);
+  --shadow-hover: 0 20px 40px -12px rgba(124, 92, 230, 0.16);
+  --shadow-nav: 0 10px 30px -10px rgba(36, 33, 43, 0.1);
+
+  --highlights-bar-bg: #24212b;
+  --highlights-bar-text: #f5f3fa;
+
+  --cta-gradient: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.22) 0%,
+    rgba(184, 235, 216, 0.34) 55%,
+    rgba(246, 217, 232, 0.28) 100%
+  );
+
+  /* Radii & Transitions */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --transition-base: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Mode Palette — Rich Navy Blue */
+[data-theme="dark"] {
+  --bg-primary: #081525; /* Deep Midnight Navy */
+  --bg-secondary: #0d1f36; /* Rich Navy Secondary */
+  --bg-card: #132a46; /* Navy Slate Card Surface */
+  --bg-glass: rgba(13, 31, 54, 0.85);
+
+  --accent-primary: #b9a0ff; /* Luminous Lavender */
+  --accent-primary-deep: #cbb8ff;
+  --accent-secondary: #8fdcc1; /* Soft Mint Green */
+  --accent-secondary-deep: #8fdcc1;
+  --accent-highlight: #e8bbd8; /* Soft Pastel Pink */
+  --accent-highlight-deep: #f2cbe3;
+
+  --text-primary: #f3f6fb;
+  --text-secondary: #a6b6cc;
+  --text-inverse: #081525;
+
+  --border-subtle: rgba(185, 160, 255, 0.22);
+  --border-card: rgba(166, 182, 204, 0.14);
+  --shadow-soft: 0 14px 34px -8px rgba(3, 9, 18, 0.6);
+  --shadow-hover: 0 22px 44px -12px rgba(3, 9, 18, 0.78);
+  --shadow-nav: 0 12px 32px -8px rgba(3, 9, 18, 0.68);
+
+  --highlights-bar-bg: #0d1f36;
+  --highlights-bar-text: #f3f6fb;
+
+  --cta-gradient: linear-gradient(
+    135deg,
+    rgba(185, 160, 255, 0.16) 0%,
+    rgba(143, 220, 193, 0.14) 55%,
+    rgba(232, 187, 216, 0.14) 100%
+  );
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition:
+      background-color var(--transition-base),
+      color var(--transition-base);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+}
+
+/* Text Gradient Utility */
+.text-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--accent-primary-deep) 0%,
+    #9b6ef3 55%,
+    #58b899 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .text-gradient {
+  background: linear-gradient(120deg, #cbb8ff 0%, #a78bfa 50%, #8fdcc1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hero Highlight Underline */
+.text-highlight-underline {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.text-highlight-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 12px;
+  background: var(--accent-highlight);
+  border-radius: 6px;
+  z-index: -1;
+  opacity: 0.75;
+}
+
+[data-theme="dark"] .text-highlight-underline::after {
+  opacity: 0.28;
+}
+
+/* Modal Fade-In Keyframes */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-fade-in {
+  animation: modalFadeIn 0.25s ease;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
