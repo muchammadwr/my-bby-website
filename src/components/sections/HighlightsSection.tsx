@@ -1,6 +1,10 @@
-import { HIGHLIGHTS } from '../data/portfolioData';
-import type { HighlightItem } from '../types/portfolio';
-import { Reveal } from './Reveal';
+import type { PortfolioContent } from '../../data';
+import type { HighlightItem } from '../../types/portfolio';
+import { Reveal } from '../ui/Reveal';
+
+interface HighlightsSectionProps {
+  content: PortfolioContent;
+}
 
 function HighlightIcon({ type }: { type: HighlightItem['icon'] }) {
   switch (type) {
@@ -89,18 +93,17 @@ function HighlightIcon({ type }: { type: HighlightItem['icon'] }) {
   }
 }
 
-export function HighlightsSection() {
+export function HighlightsSection({ content }: HighlightsSectionProps) {
+  const { highlights } = content;
+
   return (
-    <section
-      className="pt-[12px] pb-[36px]"
-      aria-label="Professional Focus Areas"
-    >
+    <section className="pt-[12px] pb-[36px]" aria-label={highlights.ariaLabel}>
       <div className="w-full max-w-[1200px] mx-auto px-[24px] max-[540px]:px-[18px]">
         <Reveal className="bg-[var(--highlights-bar-bg)] text-[var(--highlights-bar-text)] rounded-[28px] py-[26px] px-[32px] max-[540px]:py-[22px] max-[540px]:px-[20px] flex flex-wrap items-center justify-between max-[820px]:justify-center max-[540px]:flex-col max-[540px]:items-stretch gap-[18px] max-[540px]:gap-[10px] border border-[var(--border-subtle)] shadow-[var(--shadow-soft)]">
-          {HIGHLIGHTS.map((item) => (
+          {highlights.items.map((item) => (
             <div
               key={item.id}
-              className="inline-flex items-center gap-[12px] py-[8px] px-[14px] rounded-full font-heading font-semibold text-[0.95rem] transition-[transform,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:bg-[rgba(185,160,255,0.14)]"
+              className="hover-smooth inline-flex items-center gap-[12px] py-[8px] px-[14px] rounded-full font-heading font-semibold text-[0.95rem] hover:-translate-y-[2px] hover:bg-[rgba(185,160,255,0.14)]"
             >
               <span
                 className="w-[34px] h-[34px] rounded-full bg-[rgba(185,160,255,0.18)] text-[#b9a0ff] inline-flex items-center justify-center"

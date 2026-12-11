@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="light">
+<html lang="en-GB" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,7 +21,7 @@
       content="Turning Financial Data Into Meaningful Business Insights. Explore accounting, financial reporting, and financial analysis work by Nasrul Hayati."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="assets/icons/nh.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Nasrul Hayati | Accounting &amp; Finance Professional</title>
 
     <!-- Google Fonts -->
@@ -32,7 +32,7 @@
       rel="stylesheet"
     />
 
-    <!-- Early Theme Initialization to Prevent Flash of Unstyled Content -->
+    <!-- Early Theme & Language Initialization to Prevent Flash -->
     <script>
       (function () {
         const savedTheme = localStorage.getItem("nh-portfolio-theme");
@@ -45,6 +45,14 @@
             ? "dark"
             : "light";
         document.documentElement.setAttribute("data-theme", initialTheme);
+
+        const savedLang = localStorage.getItem("nh-portfolio-lang");
+        const initialLang =
+          savedLang === "id" || savedLang === "en" ? savedLang : "en";
+        document.documentElement.setAttribute(
+          "lang",
+          initialLang === "id" ? "id" : "en-GB"
+        );
       })();
     </script>
   </head>

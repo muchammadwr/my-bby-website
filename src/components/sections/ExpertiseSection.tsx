@@ -1,6 +1,10 @@
-import { EXPERTISE_ITEMS } from '../data/portfolioData';
-import type { AccentTone, ExpertiseItem } from '../types/portfolio';
-import { Reveal } from './Reveal';
+import type { PortfolioContent } from '../../data';
+import type { AccentTone, ExpertiseItem } from '../../types/portfolio';
+import { Reveal } from '../ui/Reveal';
+
+interface ExpertiseSectionProps {
+  content: PortfolioContent;
+}
 
 const TONE_CLASSES: Record<AccentTone, string> = {
   lavender: 'bg-[rgba(167,139,250,0.26)] text-[var(--accent-primary-deep)]',
@@ -110,7 +114,9 @@ function ExpertiseIcon({ type }: { type: ExpertiseItem['icon'] }) {
   }
 }
 
-export function ExpertiseSection() {
+export function ExpertiseSection({ content }: ExpertiseSectionProps) {
+  const { expertise } = content;
+
   return (
     <section
       className="py-[96px] max-[540px]:py-[72px] relative bg-[var(--bg-secondary)] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -119,21 +125,21 @@ export function ExpertiseSection() {
       <div className="w-full max-w-[1200px] mx-auto px-[24px] max-[540px]:px-[18px]">
         <Reveal className="max-w-[660px] mx-auto mb-[56px] text-center">
           <span className="inline-block text-[0.78rem] font-bold tracking-[0.12em] uppercase text-[var(--accent-primary-deep)] bg-[rgba(167,139,250,0.14)] py-[6px] px-[14px] rounded-full mb-[14px]">
-            CAPABILITIES
+            {expertise.eyebrow}
           </span>
           <h2 className="text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold mb-[16px]">
-            Areas of <span className="text-gradient">Expertise.</span>
+            {expertise.headingPrefix}{' '}
+            <span className="text-gradient">{expertise.headingGradient}</span>
           </h2>
           <p className="text-[var(--text-secondary)] text-[1.05rem]">
-            Core competencies across accounting operations, financial reporting,
-            spreadsheet management, and business administration.
+            {expertise.subtitle}
           </p>
         </Reveal>
 
         <div className="grid grid-cols-3 max-[1024px]:grid-cols-2 max-[540px]:grid-cols-1 gap-[24px]">
-          {EXPERTISE_ITEMS.map((item) => (
+          {expertise.items.map((item) => (
             <Reveal key={item.id}>
-              <article className="h-full bg-[var(--bg-card)] border border-[var(--border-card)] rounded-[28px] py-[30px] px-[28px] shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[6px] hover:border-[var(--accent-primary)] hover:shadow-[var(--shadow-hover)]">
+              <article className="hover-smooth h-full bg-[var(--bg-card)] border border-[var(--border-card)] rounded-[28px] py-[30px] px-[28px] shadow-[var(--shadow-soft)] hover:-translate-y-[6px] hover:border-[var(--accent-primary)] hover:shadow-[var(--shadow-hover)]">
                 <div
                   className={`w-[52px] h-[52px] rounded-[16px] flex items-center justify-center mb-[20px] ${TONE_CLASSES[item.tone]}`}
                   aria-hidden="true"

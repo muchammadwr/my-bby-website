@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
-import type { ProjectItem } from '../types/portfolio';
+import type { PortfolioContent } from '../../data';
+import type { ProjectItem } from '../../types/portfolio';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
+  labels: PortfolioContent['modal'];
   onClose: () => void;
 }
 
-export function ProjectModal({ project, onClose }: ProjectModalProps) {
+export function ProjectModal({ project, labels, onClose }: ProjectModalProps) {
   useEffect(() => {
     if (!project) return;
 
@@ -51,8 +53,8 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             type="button"
             id="modalClose"
             onClick={onClose}
-            aria-label="Close project details"
-            className="absolute top-[20px] right-[20px] max-[540px]:sticky max-[540px]:top-0 max-[540px]:float-right max-[540px]:mb-[8px] max-[540px]:z-10 max-[540px]:shadow-[var(--shadow-soft)] w-[38px] h-[38px] rounded-full bg-[var(--bg-secondary)] text-[var(--text-primary)] flex items-center justify-center"
+            aria-label={labels.closeAria}
+            className="hover-smooth absolute top-[20px] right-[20px] max-[540px]:sticky max-[540px]:top-0 max-[540px]:float-right max-[540px]:mb-[8px] max-[540px]:z-10 max-[540px]:shadow-[var(--shadow-soft)] w-[38px] h-[38px] rounded-full bg-[var(--bg-secondary)] text-[var(--text-primary)] flex items-center justify-center hover:bg-[rgba(167,139,250,0.2)] hover:rotate-90"
           >
             <svg
               className="w-[18px] h-[18px]"
@@ -93,12 +95,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="mb-[20px]">
               <h4 className="text-[0.92rem] font-bold mb-[10px]">
-                Scope &amp; Key Deliverables
+                {labels.deliverablesHeading}
               </h4>
-              <ul
-                id="modalDeliverables"
-                className="flex flex-col gap-[8px]"
-              >
+              <ul id="modalDeliverables" className="flex flex-col gap-[8px]">
                 {project.deliverables.map((item) => (
                   <li
                     key={item}
@@ -112,7 +111,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             <div className="mb-[20px]">
               <h4 className="text-[0.92rem] font-bold mb-[10px]">
-                Tools &amp; Competencies Applied
+                {labels.toolsHeading}
               </h4>
               <div id="modalTools" className="flex flex-wrap gap-[8px]">
                 {project.tools.map((tool) => (
@@ -133,15 +132,15 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-disabled={!hasValidLiveUrl || undefined}
-                className={`group w-full inline-flex items-center justify-center gap-[10px] py-[14px] px-[28px] rounded-full font-semibold text-[0.96rem] bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[0_10px_24px_-6px_rgba(36,33,43,0.25)] dark:bg-[var(--accent-primary)] dark:text-[#081525] dark:shadow-[0_10px_26px_-6px_rgba(185,160,255,0.35)] transition-[transform,box-shadow,background-color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[2px] hover:shadow-[0_16px_30px_-8px_rgba(124,92,230,0.35)] ${
+                className={`hover-smooth group w-full inline-flex items-center justify-center gap-[10px] py-[14px] px-[28px] rounded-full font-semibold text-[0.96rem] bg-[var(--text-primary)] text-[var(--bg-primary)] shadow-[0_10px_24px_-6px_rgba(36,33,43,0.25)] dark:bg-[var(--accent-primary)] dark:text-[#081525] dark:shadow-[0_10px_26px_-6px_rgba(185,160,255,0.35)] hover:-translate-y-[2px] hover:shadow-[0_16px_30px_-8px_rgba(124,92,230,0.35)] ${
                   !hasValidLiveUrl ? 'opacity-55 pointer-events-none' : ''
                 }`}
               >
                 <span id="modalLiveLabel">
-                  {project.liveLabel || 'View Project Details'}
+                  {project.liveLabel || labels.defaultLiveLabel}
                 </span>
                 <svg
-                  className="w-[18px] h-[18px] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]"
+                  className="hover-smooth w-[18px] h-[18px] group-hover:translate-x-[3px]"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"

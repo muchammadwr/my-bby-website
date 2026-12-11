@@ -1,6 +1,18 @@
 export type Theme = 'light' | 'dark';
 
+export type Language = 'en' | 'id';
+
 export type AccentTone = 'lavender' | 'mint' | 'pink';
+
+export interface LocalizedText {
+  en: string;
+  id: string;
+}
+
+export interface LocalizedList {
+  en: string[];
+  id: string[];
+}
 
 export interface NavItem {
   id: string;
@@ -43,4 +55,19 @@ export interface AboutCardItem {
   description: string;
   tone: AccentTone;
   icon: 'academic' | 'interests' | 'values';
+}
+
+export interface FloatingCardItem {
+  id: string;
+  label: string;
+  value: string;
+  tone: AccentTone;
+  icon: 'education' | 'focus' | 'interest';
+}
+
+export interface WorkspaceRowItem {
+  id: string;
+  label: string;
+  status: string;
+  tone: AccentTone;
 }

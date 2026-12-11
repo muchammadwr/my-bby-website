@@ -1,29 +1,42 @@
-import { useCallback, useState } from 'react';
-import { AboutSection } from './components/AboutSection';
-import { AmbientBackground } from './components/AmbientBackground';
-import { BackToTop } from './components/BackToTop';
-import { ContactSection } from './components/ContactSection';
-import { EducationSection } from './components/EducationSection';
-import { ExpertiseSection } from './components/ExpertiseSection';
-import { Footer } from './components/Footer';
-import { HeroSection } from './components/HeroSection';
-import { HighlightsSection } from './components/HighlightsSection';
-import { Navbar } from './components/Navbar';
-import { PortfolioSection } from './components/PortfolioSection';
-import { ProjectModal } from './components/ProjectModal';
+import { useCallback, useMemo, useState } from 'react';
+import { AmbientBackground } from './components/layout/AmbientBackground';
+import { Footer } from './components/layout/Footer';
+import { Navbar } from './components/layout/Navbar';
+import { AboutSection } from './components/sections/AboutSection';
+import { ContactSection } from './components/sections/ContactSection';
+import { EducationSection } from './components/sections/EducationSection';
+import { ExpertiseSection } from './components/sections/ExpertiseSection';
+import { HeroSection } from './components/sections/HeroSection';
+import { HighlightsSection } from './components/sections/HighlightsSection';
+import { PortfolioSection } from './components/sections/PortfolioSection';
+import { BackToTop } from './components/ui/BackToTop';
+import { ProjectModal } from './components/ui/ProjectModal';
+import { getPortfolioContent } from './data';
+import { useLanguage } from './hooks/useLanguage';
 import { useScrollSpy } from './hooks/useScrollSpy';
 import { useTheme } from './hooks/useTheme';
-import type { ProjectItem } from './types/portfolio';
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
+  const { language, setLanguage } = useLanguage();
   const { activeSection, showBackToTop } = useScrollSpy('home');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
     null
   );
 
+  const content = useMemo(() => getPortfolioContent(language), [language]);
+
+  const selectedProject = useMemo(
+    () =>
+      selectedProjectId
+        ? (content.portfolio.projects.find((p) => p.id === selectedProjectId) ??
+          null)
+        : null,
+    [content.portfolio.projects, selectedProjectId]
+  );
+
   const handleCloseModal = useCallback(() => {
-    setSelectedProject(null);
+    setSelectedProjectId(null);
   }, []);
 
   return (
@@ -32,23 +45,33 @@ export function App() {
       <Navbar
         theme={theme}
         onToggleTheme={toggleTheme}
+        language={language}
+        onChangeLanguage={setLanguage}
         activeSection={activeSection}
+        content={content}
       />
 
       <main>
-        <HeroSection />
-        <HighlightsSection />
-        <AboutSection />
-        <ExpertiseSection />
-        <PortfolioSection onSelectProject={setSelectedProject} />
-        <EducationSection />
-        <ContactSection />
+        <HeroSection content={content} />
+        <HighlightsSection content={content} />
+        <AboutSection content={content} />
+        <ExpertiseSection content={content} />
+        <PortfolioSection
+          content={content}
+          onSelectProject={setSelectedProjectId}
+        />
+        <EducationSection content={content} />
+        <ContactSection content={content} />
       </main>
 
-      <Footer />
+      <Footer content={content} />
 
-      <ProjectModal project={selectedProject} onClose={handleCloseModal} />
-      <BackToTop visible={showBackToTop} />
+      <ProjectModal
+        project={selectedProject}
+        labels={content.modal}
+        onClose={handleCloseModal}
+      />
+      <BackToTop visible={showBackToTop} label={content.backToTop.label} />
     </>
   );
 }

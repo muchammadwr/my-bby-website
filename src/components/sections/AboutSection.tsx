@@ -1,11 +1,21 @@
-import { ABOUT_CARDS } from '../data/portfolioData';
-import type { AboutCardItem, AccentTone } from '../types/portfolio';
-import { Reveal } from './Reveal';
+import type { PortfolioContent } from '../../data';
+import type { AboutCardItem, AccentTone } from '../../types/portfolio';
+import { Reveal } from '../ui/Reveal';
+
+interface AboutSectionProps {
+  content: PortfolioContent;
+}
 
 const TONE_CLASSES: Record<AccentTone, string> = {
   lavender: 'bg-[rgba(167,139,250,0.26)] text-[var(--accent-primary-deep)]',
   mint: 'bg-[rgba(184,235,216,0.45)] text-[var(--accent-secondary-deep)]',
   pink: 'bg-[rgba(246,217,232,0.58)] text-[var(--accent-highlight-deep)]',
+};
+
+const STATUS_BADGE_TONE: Record<AccentTone, string> = {
+  lavender: 'bg-[rgba(167,139,250,0.2)] text-[var(--accent-primary-deep)]',
+  mint: 'bg-[rgba(184,235,216,0.35)] text-[var(--accent-secondary-deep)]',
+  pink: 'bg-[rgba(246,217,232,0.48)] text-[var(--accent-highlight-deep)]',
 };
 
 function AboutCardIcon({ type }: { type: AboutCardItem['icon'] }) {
@@ -57,7 +67,9 @@ function AboutCardIcon({ type }: { type: AboutCardItem['icon'] }) {
   }
 }
 
-export function AboutSection() {
+export function AboutSection({ content }: AboutSectionProps) {
+  const { site, about } = content;
+
   return (
     <section
       className="py-[96px] max-[540px]:py-[72px] relative"
@@ -76,33 +88,29 @@ export function AboutSection() {
                     <span className="w-[10px] h-[10px] rounded-full bg-[#a78bfa]" />
                   </div>
                   <span className="text-[0.78rem] font-bold text-[var(--text-secondary)]">
-                    Structured Financial Clarity
+                    {about.workspace.title}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-[12px] mb-[22px]">
                   <div className="flex items-center justify-between gap-[12px] px-[4px] py-0 bg-transparent text-[0.75rem] font-bold uppercase tracking-[0.06em] text-[var(--text-secondary)] max-[540px]:flex-col max-[540px]:items-start max-[540px]:gap-[6px]">
-                    <span>Account Classification</span>
-                    <span>Verification</span>
+                    <span>{about.workspace.colAccount}</span>
+                    <span>{about.workspace.colStatus}</span>
                   </div>
-                  <div className="flex items-center justify-between gap-[12px] py-[11px] px-[14px] bg-[var(--bg-secondary)] rounded-[12px] text-[0.88rem] font-medium max-[540px]:flex-col max-[540px]:items-start max-[540px]:gap-[6px]">
-                    <span>General Ledger &amp; Journal Entries</span>
-                    <span className="text-[0.74rem] font-bold py-[4px] px-[10px] rounded-full whitespace-nowrap bg-[rgba(184,235,216,0.35)] text-[var(--accent-secondary-deep)]">
-                      Reconciled
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-[12px] py-[11px] px-[14px] bg-[var(--bg-secondary)] rounded-[12px] text-[0.88rem] font-medium max-[540px]:flex-col max-[540px]:items-start max-[540px]:gap-[6px]">
-                    <span>Statement of Financial Position</span>
-                    <span className="text-[0.74rem] font-bold py-[4px] px-[10px] rounded-full whitespace-nowrap bg-[rgba(167,139,250,0.2)] text-[var(--accent-primary-deep)]">
-                      Balanced
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-[12px] py-[11px] px-[14px] bg-[var(--bg-secondary)] rounded-[12px] text-[0.88rem] font-medium max-[540px]:flex-col max-[540px]:items-start max-[540px]:gap-[6px]">
-                    <span>Cash Flow &amp; Budget Review</span>
-                    <span className="text-[0.74rem] font-bold py-[4px] px-[10px] rounded-full whitespace-nowrap bg-[rgba(246,217,232,0.48)] text-[var(--accent-highlight-deep)]">
-                      Structured
-                    </span>
-                  </div>
+
+                  {about.workspace.rows.map((row) => (
+                    <div
+                      key={row.id}
+                      className="hover-smooth flex items-center justify-between gap-[12px] py-[11px] px-[14px] bg-[var(--bg-secondary)] rounded-[12px] text-[0.88rem] font-medium max-[540px]:flex-col max-[540px]:items-start max-[540px]:gap-[6px] hover:translate-x-[3px]"
+                    >
+                      <span>{row.label}</span>
+                      <span
+                        className={`text-[0.74rem] font-bold py-[4px] px-[10px] rounded-full whitespace-nowrap ${STATUS_BADGE_TONE[row.tone]}`}
+                      >
+                        {row.status}
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
                 <div className="h-[74px] flex items-end gap-[12px] pt-[10px] border-t border-dashed border-[var(--border-subtle)]">
@@ -130,7 +138,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-[18px] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-[20px] py-[14px] px-[18px] inline-flex items-center gap-[14px] shadow-[var(--shadow-soft)]">
+            <div className="hover-smooth mt-[18px] bg-[var(--bg-card)] border border-[var(--border-subtle)] rounded-[20px] py-[14px] px-[18px] inline-flex items-center gap-[14px] shadow-[var(--shadow-soft)] hover:-translate-y-[3px] hover:shadow-[var(--shadow-hover)]">
               <div
                 className="w-[42px] h-[42px] rounded-[12px] bg-[rgba(167,139,250,0.18)] text-[var(--accent-primary-deep)] flex items-center justify-center shrink-0"
                 aria-hidden="true"
@@ -150,10 +158,10 @@ export function AboutSection() {
               </div>
               <div>
                 <span className="block text-[0.76rem] text-[var(--text-secondary)] font-semibold">
-                  Universitas Terbuka (Indonesia Open University)
+                  {site.education.institution}
                 </span>
                 <strong className="font-heading text-[0.98rem] font-bold">
-                  Bachelor of Accounting
+                  {site.education.degree}
                 </strong>
               </div>
             </div>
@@ -163,37 +171,33 @@ export function AboutSection() {
         {/* Right Column: Narrative & 3 Info Cards */}
         <Reveal>
           <span className="inline-block text-[0.78rem] font-bold tracking-[0.12em] uppercase text-[var(--accent-primary-deep)] bg-[rgba(167,139,250,0.14)] py-[6px] px-[14px] rounded-full mb-[14px]">
-            ABOUT ME
+            {about.eyebrow}
           </span>
           <h2 className="text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold mb-[16px]">
-            More Than Numbers, Creating{' '}
-            <span className="text-gradient">Financial Clarity.</span>
+            {about.heading.prefix}{' '}
+            <span className="text-gradient">{about.heading.gradient}</span>
           </h2>
 
           <p className="text-[var(--text-secondary)] mb-[16px] text-[1.02rem]">
-            I am <strong className="text-[var(--text-primary)]">Nasrul Hayati</strong>
-            , an accounting and finance professional with an academic foundation
-            in the Bachelor of Accounting program at{' '}
+            {about.paragraphs.firstPrefix}{' '}
             <strong className="text-[var(--text-primary)]">
-              Universitas Terbuka (Indonesia Open University)
+              {site.brandName}
             </strong>
-            . My work centers on organizing financial records with precision,
-            preparing reliable reports, and supporting transparent business
-            administration.
+            {about.paragraphs.firstMiddle}{' '}
+            <strong className="text-[var(--text-primary)]">
+              {site.education.institution}
+            </strong>
+            {about.paragraphs.firstSuffix}
           </p>
           <p className="text-[var(--text-secondary)] mb-[16px] text-[1.02rem]">
-            I believe that well-structured accounting goes beyond
-            compliance—it provides clarity that empowers sound operational and
-            strategic decisions. By combining methodical bookkeeping with
-            data-driven financial analysis, I aim to turn raw figures into
-            clear, actionable narratives.
+            {about.paragraphs.second}
           </p>
 
           <div className="grid grid-cols-3 max-[540px]:grid-cols-1 gap-[16px] mt-[28px]">
-            {ABOUT_CARDS.map((card) => (
+            {about.cards.map((card) => (
               <article
                 key={card.id}
-                className="bg-[var(--bg-card)] border border-[var(--border-card)] rounded-[20px] py-[20px] px-[18px] shadow-[var(--shadow-soft)] transition-[transform,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[4px] hover:border-[var(--border-subtle)] hover:shadow-[var(--shadow-hover)]"
+                className="hover-smooth bg-[var(--bg-card)] border border-[var(--border-card)] rounded-[20px] py-[20px] px-[18px] shadow-[var(--shadow-soft)] hover:-translate-y-[4px] hover:border-[var(--border-subtle)] hover:shadow-[var(--shadow-hover)]"
               >
                 <div
                   className={`w-[38px] h-[38px] rounded-[10px] flex items-center justify-center mb-[14px] ${TONE_CLASSES[card.tone]}`}

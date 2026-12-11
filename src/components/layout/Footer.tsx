@@ -1,7 +1,12 @@
-import { CONTACT_INFO, NAV_ITEMS } from '../data/portfolioData';
+import type { PortfolioContent } from '../../data';
 
-export function Footer() {
+interface FooterProps {
+  content: PortfolioContent;
+}
+
+export function Footer({ content }: FooterProps) {
   const currentYear = new Date().getFullYear();
+  const { site, navItems, navbar, footer } = content;
 
   return (
     <footer className="bg-[var(--bg-secondary)] border-t border-[var(--border-card)] pt-[64px] pb-[32px]">
@@ -10,33 +15,33 @@ export function Footer() {
           <div>
             <a
               href="#home"
-              className="inline-flex items-center gap-[10px] font-heading font-extrabold text-[1.1rem]"
-              aria-label="Nasrul Hayati Home"
+              className="hover-smooth inline-flex items-center gap-[10px] font-heading font-extrabold text-[1.1rem] hover:opacity-85"
+              aria-label={navbar.homeAria}
             >
               <span className="w-[42px] h-[42px] bg-transparent inline-flex items-center justify-center shrink-0">
                 <img
-                  src="assets/icons/nh.svg"
-                  alt="NH Monogram Logo"
+                  src={site.assets.logo}
+                  alt={navbar.logoAlt}
                   className="w-full h-full object-contain drop-shadow-[0_1px_2px_rgba(36,33,43,0.28)] dark:drop-shadow-[0_0_8px_rgba(212,175,55,0.25)]"
                 />
               </span>
-              <span className="max-[540px]:text-[1rem]">Nasrul Hayati</span>
+              <span className="max-[540px]:text-[1rem]">{site.brandName}</span>
             </a>
             <p className="mt-[16px] text-[var(--text-secondary)] text-[0.94rem] max-w-[36ch]">
-              Accounting &amp; Finance Professional dedicated to accurate
-              financial reporting, structured bookkeeping, and clear business
-              insights.
+              {footer.tagline}
             </p>
           </div>
 
           <div>
-            <h4 className="text-[0.95rem] font-bold mb-[16px]">Navigation</h4>
+            <h4 className="text-[0.95rem] font-bold mb-[16px]">
+              {footer.navigationHeading}
+            </h4>
             <ul className="flex flex-col gap-[10px]">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    className="text-[0.92rem] text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--accent-primary-deep)]"
+                    className="hover-smooth inline-block text-[0.92rem] text-[var(--text-secondary)] hover:text-[var(--accent-primary-deep)] hover:translate-x-[3px]"
                   >
                     {item.label}
                   </a>
@@ -46,24 +51,26 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[0.95rem] font-bold mb-[16px]">Connect</h4>
+            <h4 className="text-[0.95rem] font-bold mb-[16px]">
+              {footer.connectHeading}
+            </h4>
             <ul className="flex flex-col gap-[10px]">
               <li>
                 <a
-                  href={CONTACT_INFO.linkedinUrl}
+                  href={site.contact.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[0.92rem] text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--accent-primary-deep)]"
+                  className="hover-smooth inline-block text-[0.92rem] text-[var(--text-secondary)] hover:text-[var(--accent-primary-deep)] hover:translate-x-[3px]"
                 >
-                  LinkedIn Profile
+                  {footer.linkedinLabel}
                 </a>
               </li>
               <li>
                 <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="text-[0.92rem] text-[var(--text-secondary)] transition-colors duration-200 hover:text-[var(--accent-primary-deep)]"
+                  href={`mailto:${site.contact.email}`}
+                  className="hover-smooth inline-block text-[0.92rem] text-[var(--text-secondary)] hover:text-[var(--accent-primary-deep)] hover:translate-x-[3px]"
                 >
-                  {CONTACT_INFO.email}
+                  {site.contact.email}
                 </a>
               </li>
             </ul>
@@ -72,12 +79,11 @@ export function Footer() {
 
         <div className="pt-[24px] flex flex-wrap justify-between items-center max-[540px]:flex-col max-[540px]:text-center gap-[12px] text-[0.86rem] text-[var(--text-secondary)]">
           <p>
-            &copy; <span id="currentYear">{currentYear}</span> Nasrul Hayati. All
-            rights reserved.
+            &copy; <span id="currentYear">{currentYear}</span> {site.brandName}.{' '}
+            {footer.rightsReserved}
           </p>
           <p>
-            Bachelor of Accounting &bull; Universitas Terbuka (Indonesia Open
-            University)
+            {site.education.degree} &bull; {site.education.institution}
           </p>
         </div>
       </div>

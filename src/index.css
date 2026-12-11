@@ -49,7 +49,10 @@
   --radius-md: 20px;
   --radius-lg: 28px;
   --radius-pill: 9999px;
-  --transition-base: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --hover-duration: 460ms;
+  --hover-delay: 75ms;
+  --hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Dark Mode Palette — Rich Navy Blue */
@@ -193,4 +196,27 @@
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Smooth Delayed Hover Utilities */
+.hover-smooth {
+  transition-property: transform, box-shadow, background-color, border-color, color, opacity, gap;
+  transition-duration: var(--hover-duration);
+  transition-timing-function: var(--hover-ease);
+  transition-delay: var(--hover-delay);
+}
+
+.hover-smooth-media {
+  transition-property: transform, opacity, filter;
+  transition-duration: 520ms;
+  transition-timing-function: var(--hover-ease);
+  transition-delay: var(--hover-delay);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-smooth,
+  .hover-smooth-media {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }
